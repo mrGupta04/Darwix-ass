@@ -57,6 +57,6 @@ export const saveMessages = (messages: ChatMessage[]): void => {
   try {
     window.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages))
   } catch {
-    // Best effort persistence; ignore quota or browser storage restrictions.
+    
   }
 }

@@ -1,73 +1,107 @@
-# React + TypeScript + Vite
+# Darwix Chat Interface
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive chat UI built with React, TypeScript, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+This project is created to satisfy a chat interface assessment with requirements around layout, dynamic messaging, retry/error handling, accessibility, persistence, and performance.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Header, scrollable message area, and fixed input section.
+- Distinct user and bot message styles.
+- Bot avatar indicator for bot replies and typing state.
+- Message timestamps with detailed time tooltip on message hover.
+- Multi-line input (`Shift + Enter`) and send on `Enter` or Send button.
+- Simulated message delivery states: `sending`, `sent`, `failed`.
+- Retry action for failed user messages.
+- Auto-scroll to latest message only when user is near bottom.
+- Unread divider and "Jump to latest" shortcut when user scrolls up.
+- Typing indicator for bot responses.
+- Date dividers (`Today`, `Yesterday`, date label) in message history.
+- Local storage chat persistence across reloads.
+- Virtualized message list for large conversations using `@tanstack/react-virtual`.
+- Keyboard-focusable controls and screen-reader friendly live announcements.
+- Theme toggle with persisted light/dark mode preference.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- `@tanstack/react-virtual`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js 18+ (recommended)
+- npm
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Run Development Server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Scripts
+
+- `npm run dev`: Start Vite dev server.
+- `npm run build`: Type-check and build production assets.
+- `npm run preview`: Preview built app locally.
+- `npm run lint`: Run ESLint checks.
+
+## Project Structure
+
+```text
+src/
+  components/       # Chat UI components
+  hooks/            # Chat state, auto-scroll, theme hooks
+  types/            # Shared TypeScript types
+  utils/            # Date formatting, storage, IDs, bot responses
+  App.tsx           # App composition and live announcements
+```
+
+## Accessibility Notes
+
+- Uses ARIA live regions for announcing new events/messages.
+- Message log uses `role="log"` with polite announcements.
+- Retry, clear, send, and jump actions are keyboard accessible.
+- Input includes assistive hint text for `Enter` and `Shift + Enter`.
+- Focus is returned to input after send/clear for smooth keyboard flow.
+
+## Persistence
+
+- Chat history is saved to `localStorage` under key: `darwix-chat-history-v1`.
+- Theme mode is saved to `localStorage` under key: `darwix-theme-mode-v1`.
+
+## Performance Notes
+
+- Message list virtualization prevents heavy DOM growth with large history.
+- Debounced persistence reduces frequent `localStorage` writes.
+- Auto-scroll logic avoids unnecessary forced scrolling when user is reading older messages.
+
+
